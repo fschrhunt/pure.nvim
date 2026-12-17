@@ -55,7 +55,7 @@ jobs:
           git -c core.hooksPath=/dev/null commit -qm 'chore(deps): update plugins' -- nvim-pack-lock.json
           git -c credential.helper= -c 'credential.helper=!gh auth git-credential' \
             push --force origin "HEAD:refs/heads/$branch"
-          if gh pr view "$branch" --json state --jq .state 2>/dev/null | grep -qx OPEN; then
+          if [ "$(gh pr view "$branch" --json state --jq .state 2>/dev/null)" = OPEN ]; then
             gh pr edit "$branch" --body-file "$RUNNER_TEMP/body.md"
           else
             gh pr create --base main --head "$branch" --title 'chore(deps): update plugins' \
