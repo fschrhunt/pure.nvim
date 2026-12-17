@@ -1,0 +1,12 @@
+{
+  "areas": {
+    "colors": {
+      "description": "The colorscheme and its highlight groups",
+      "paths": ["colors/**", "lua/**"]
+    },
+    "lsp": {
+      "description": "Language server settings",
+      "paths": ["lsp/**"]
+    }
+  }
+}

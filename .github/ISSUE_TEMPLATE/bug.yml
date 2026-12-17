@@ -17,3 +17,11 @@ body:
     id: environment
     attributes:
       label: Operating system, terminal, and `nvim --version`
+  - type: dropdown
+    id: area
+    attributes:
+      label: Area
+      description: The part this is about, if you know. It labels the issue.
+      options:
+        - colors
+        - lsp
