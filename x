@@ -12,7 +12,7 @@ usage: ./x [command]
   sync      Install the plugin versions in nvim-pack-lock.json
   install   Link ~/.config/nvim to this checkout
   servers   Check that every language server recipe still finds a checksummed download
-  hooks     Install the repository's Git hook
+  hooks     Install the pre-commit hook (Husky), once per clone
   help      Show this help
 USAGE
 }
@@ -31,7 +31,7 @@ config_dir=${XDG_CONFIG_HOME:-$HOME/.config}/nvim
 case "${1-check}" in
     check)
         stylua --check .
-        shellcheck x .githooks/pre-commit .github/release/*.sh
+        shellcheck x .husky/pre-commit .github/release/*.sh
         # Space p is mapped last, so it only exists if every module loaded.
         nvim_here +'lua if vim.fn.maparg("<Space>p", "n") == "" then vim.cmd.cquit() end' +qa
         echo 'pure.nvim loads cleanly'
@@ -70,8 +70,8 @@ case "${1-check}" in
         fi
         ;;
     hooks)
-        git config core.hooksPath .githooks
-        echo 'Git hook installed.'
+        npx --yes husky@9.1.7
+        echo 'Pre-commit hook installed (Husky).'
         ;;
     help|--help|-h)
         usage
