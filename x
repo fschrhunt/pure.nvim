@@ -31,7 +31,7 @@ config_dir=${XDG_CONFIG_HOME:-$HOME/.config}/nvim
 case "${1-check}" in
     check)
         stylua --check .
-        shellcheck x .husky/pre-commit .github/release/*.sh
+        shellcheck x .husky/pre-commit .husky/pre-push .github/release/*.sh
         # Space p is mapped last, so it only exists if every module loaded.
         nvim_here +'lua if vim.fn.maparg("<Space>p", "n") == "" then vim.cmd.cquit() end' +qa
         echo 'pure.nvim loads cleanly'
